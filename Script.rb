@@ -55,7 +55,7 @@
 if defined?(PluginManager) && !PluginManager.installed?("Unreal Time System")
   PluginManager.register({                                                 
     :name    => "Unreal Time System",                                 
-    :version => "1.2.2",                                                     
+    :version => "1.2.3",                                                     
     :link    => "https://www.pokecommunity.com/showthread.php?t=285831",             
     :credits => "FL"
   })
@@ -306,10 +306,12 @@ if UnrealTime::ENABLED
           miniupdateold
         end
       end
-    end  
+    end
   
-  if UnrealTime::BATTLE_PASS
-	  PokeBattle_Scene = Battle::Scene if !defined?(PokeBattle_Scene)
+    if UnrealTime::BATTLE_PASS
+      if !defined?(PokeBattle_Scene)
+	      PokeBattle_Scene = defined?(Battle::Scene) ? Battle::Scene : Battle::Visuals
+      end
       class PokeBattle_Scene
         alias :pbGraphicsUpdateold :pbGraphicsUpdate
         def pbGraphicsUpdate
